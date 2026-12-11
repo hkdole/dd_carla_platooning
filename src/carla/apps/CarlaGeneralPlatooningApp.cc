@@ -439,6 +439,9 @@ void CarlaGeneralPlatooningApp::initialize(int stage)
         }
     }
 
+    // toyboxx params DELETE LATER
+    if (hasPar("watch_vehicle_id")) watchVehicleId_ = par("watch_vehicle_id").intValue();
+
     // Apply sinusoidal movement if configured
     if (hasPar("sinusoidal_speed"))
         sinusoidalSpeed_ = par("sinusoidal_speed").boolValue();
@@ -1578,6 +1581,24 @@ void CarlaGeneralPlatooningApp::onControlTick()
     if (mobility_) {
         vel = toVeinsCoord(mobility_->getCurrentVelocity());
         accelVec = toVeinsCoord(mobility_->getCurrentAcceleration());
+    }
+
+    /// Toyyybox  control DELete later
+    if (watchVehicleId_ >= 0) {
+        PlatoonNeighborState watched;
+        simtime_t watchedAge;
+        const bool fresh = getNeighbor(watchVehicleId_, watched, watchedAge) && watchedAge <= maxAge_;
+
+        if (!fresh && watchedVehicleWasFresh_) {
+            leaderTargetSpeed_ = 0.0;
+            EV_INFO << "[CarlaGeneralPlatooningApp][outOfRange]"
+                    << " actor=" << actorId_
+                    << " watchedId=" << watchVehicleId_
+                    << " action=stop_beacon_lost"
+                    << " at t=" << simTime()
+                    << "\n";
+        }
+        watchedVehicleWasFresh_ = fresh;
     }
 
     const double currentSpeed = scalarSpeedFromVelocity(vel);

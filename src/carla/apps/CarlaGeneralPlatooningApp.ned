@@ -137,6 +137,9 @@ simple CarlaGeneralPlatooningApp extends org.car2x.veins.modules.application.iee
         double sinusoidal_period @unit(s) = default(20.0s);
         double sinusoidal_start_at @unit(s) = default(10.0s);
 
+        // Toybox params DELETE LATER
+        int watch_vehicle_id = default(-1);
+
         // Exit 
         bool exit_enabled = default(false);
         double exit_at @unit(s) = default(-1s);

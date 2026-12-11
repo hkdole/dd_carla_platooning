@@ -359,6 +359,10 @@ protected:
     // Temporary front-vehicle id used by a joiner before it becomes a normal follower.
     int joinFrontVehicleId_ = -1;
 
+    // Toybox params. DELETE LATER
+    int watchVehicleId_ = -1;   // vehicle id whose beacon presence gates leaderTargetSpeed_
+    bool watchedVehicleWasFresh_ = true;
+
     // Monotonic sequence number placed in PlatooningBeacon messages.
     long beaconSequence_ = 0;
 
